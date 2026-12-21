@@ -16,22 +16,6 @@
         "type": "github"
       }
     },
-    "gitsigns": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792836575,
-        "narHash": "sha256-9IRkV52EsmDJUmPkacZmeedCbnG5a7JNwS/FGK3P1Z4=",
-        "owner": "lewis6991",
-        "repo": "gitsigns.nvim",
-        "rev": "d4854fa9a94b5c8b37dd209fb4a19e98e764186f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "lewis6991",
-        "repo": "gitsigns.nvim",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1792773339,
@@ -45,11 +29,28 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
+    "opencode-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797651145,
+        "narHash": "sha256-TDBo2Up0Tm39lY+cXKNRt1006mR8HJyz/z+X2d5A6gk=",
+        "owner": "nickjvandyke",
+        "repo": "opencode.nvim",
+        "rev": "ba6ba8efe67da891499e34901f568281f2d861fd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nickjvandyke",
+        "ref": "main",
+        "repo": "opencode.nvim",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "americano": "americano",
-        "gitsigns": "gitsigns",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "opencode-nvim": "opencode-nvim"
       }
     }
   },
