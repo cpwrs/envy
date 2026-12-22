@@ -36,22 +36,14 @@ components.mode = {
   { "ModeChanged" }
 }
 
-local function modified()
-  if vim.bo.modified then
-    return "%*+"
-  end
-  return ""
-end
-
 -- Show the file path, relative to the project root dir.
 components.path = {
   function()
     local filename = vim.fn.expand("%:t")
     -- Relative path without the filename and a / at the end
     local relativepath = vim.fn.expand("%:.:h") .. "/"
-    return modified() .. "%#StatusOther#" .. relativepath .. "%#StatusImportant#" .. filename .. "%*"
+    return "%M%#StatusOther#" .. relativepath .. "%#StatusImportant#" .. filename .. "%*"
   end,
-  { "BufModifiedSet" },
 }
 
 -- Severities and their associated hl for the diagnostics component.
@@ -107,17 +99,6 @@ components.permissions = {
       return ""
     end
   end
-}
-
--- Show line and column position of the cursor.
-components.position = {
-  function()
-    if vim.bo.filetype == "alpha" then
-      return ""
-    end
-    return "%l%#StatusOther#:%*%c"
-  end,
-  { "CursorMoved" }
 }
 
 return components

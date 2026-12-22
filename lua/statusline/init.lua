@@ -4,7 +4,7 @@ local components = require('statusline/components')
 
 local contents = {
   components.mode,
-  components.position,
+  "%l%#StatusOther#:%*%c", -- Cursor position
   components.lsp,
   "%#StatusOther#%q", -- Quickfix indicator
   "%=", -- Align right

@@ -4,7 +4,7 @@ local p = americano.getPalette()
 
 americano.setup({
   terminal = true,
-  minimal = true,
+  minimal = false,
   overrides = {
     -- Add status line highlights for my custom line
     StatusError = { fg = p.red },
