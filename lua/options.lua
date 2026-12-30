@@ -40,26 +40,3 @@ vim.opt.splitright = true      -- Put a new vertical window to the right of the 
 
 -- Ignore style recommendations
 vim.g.python_recommended_style = 0
-
-
--- Don't show the signcolumn or cursorline when reading diffs
-vim.api.nvim_create_autocmd("OptionSet", {
-  pattern = "diff",
-  callback = function()
-    if vim.wo.diff then
-      if not vim.w.before_diff then
-        vim.w.before_diff = {
-          signcolumn = vim.wo.signcolumn,
-          cursorline = vim.wo.cursorline,
-        }
-      end
-      vim.wo.signcolumn = "no"
-      vim.wo.cursorline = false
-    elseif vim.w.before_diff then
-      local saved = vim.w.before_diff
-      vim.wo.signcolumn = saved.signcolumn
-      vim.wo.cursorline = saved.cursorline
-      vim.w.before_diff = nil
-    end
-  end,
-})

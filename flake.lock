@@ -3,16 +3,33 @@
     "americano": {
       "flake": false,
       "locked": {
-        "lastModified": 1793689549,
-        "narHash": "sha256-Lr5HA20ECD0aM5UgF0dGUq+yFzA1NyCUzCm5lz26/UQ=",
+        "lastModified": 1798622914,
+        "narHash": "sha256-00elIaRF7cFDpDnFS6nnbECykjVvSYxX9snji7VRPsg=",
         "owner": "cpwrs",
         "repo": "americano.nvim",
-        "rev": "3ab5bdb2a91c6783cf9e7c00a0cb88fe29d5abe7",
+        "rev": "769930c7c5cbc74fe3ab4d2ee541440a10bf39d6",
         "type": "github"
       },
       "original": {
         "owner": "cpwrs",
         "repo": "americano.nvim",
+        "type": "github"
+      }
+    },
+    "gitsigns-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797329879,
+        "narHash": "sha256-Og9AryGxxU4qme6VAeNxO7HjqSeMLS0V6WF4UA8CrnI=",
+        "owner": "lewis6991",
+        "repo": "gitsigns.nvim",
+        "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lewis6991",
+        "ref": "main",
+        "repo": "gitsigns.nvim",
         "type": "github"
       }
     },
@@ -32,6 +49,7 @@
     "root": {
       "inputs": {
         "americano": "americano",
+        "gitsigns-nvim": "gitsigns-nvim",
         "nixpkgs": "nixpkgs"
       }
     }

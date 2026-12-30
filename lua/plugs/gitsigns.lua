@@ -25,6 +25,12 @@ gitsigns.setup({
       end
     end, "Previous git hunk")
 
+    keymap('<leader>u', function()
+      gitsigns.diffthis(nil, { unified = true })
+    end, "Toggle unified git diff")
+
+    keymap('<leader>v', gitsigns.preview_hunk, "Preview git hunk")
+
     keymap('<leader>B', function()
       gitsigns.blame_line({ full = true })
     end, "Show cursor line git blame")

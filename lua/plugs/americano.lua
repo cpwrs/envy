@@ -15,6 +15,15 @@ americano.setup({
     StatusLineNC = { fg = p.white, bg = p.grey6 },
     StatusOther = { fg = p.grey1 },
     StatusImportant = { fg = p.yellow, bold = true },
+
+    -- Share inline diff highlights between native diffs and Gitsigns.
+    DiffText = { bold = true },
+    DiffTextAdd = { fg = p.green, bold = true },
+    GitSignsChangeInline = { link = "DiffText" },
+    GitSignsAddInline = { link = "DiffTextAdd" },
+    GitSignsDeleteInline = { fg = p.red, bold = true },
+    GitSignsDeleteVirtLnInLine = { link = "GitSignsDeleteInline" },
+    GitSignsVirtLnum = { link = "LineNr" },
   }
 })
 
