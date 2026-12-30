@@ -1,6 +1,6 @@
-require('plugs/telescope')
 require('plugs/oil')
 require('plugs/blink')
 require('plugs/americano')
+require('plugs/fff')
 require('plugs/textobjects')
 require('plugs/gitsigns')

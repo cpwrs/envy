@@ -27,7 +27,7 @@
         plugins = with pkgs.vimPlugins; [
           blink-cmp
           oil-nvim
-          telescope-nvim
+          fff-nvim
           nvim-lspconfig
           friendly-snippets
           nvim-treesitter.withAllGrammars

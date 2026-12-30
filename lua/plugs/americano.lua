@@ -16,6 +16,8 @@ americano.setup({
     StatusOther = { fg = p.grey1 },
     StatusImportant = { fg = p.yellow, bold = true },
 
+    FffBorder = { fg = p.grey1, bg = p.black },
+
     -- Share inline diff highlights between native diffs and Gitsigns.
     DiffText = { bold = true },
     DiffTextAdd = { fg = p.green, bold = true },

@@ -12,18 +12,15 @@
 
 - `<leader>o` — open the file browser
 
-### Telescope
+### FFF
 
 - `<leader>f` — find files
-- `<leader>b` — find buffers
 - `<leader>r` — live grep
-- `<leader>s` — find diagnostics
-- `<leader>g` — Git status
-- `<leader>i` — find LSP implementations
 
 ### Gitsigns
 
 - `[c` / `]c` — previous / next hunk
+- `<leader>g` — list Git hunks in quickfix
 - `<leader>u` — toggle unified diff
 - `<leader>v` — preview hunk
 - `<leader>B` — show line blame
@@ -31,6 +28,7 @@
 
 ### Diagnostics
 
+- `<leader>s` — list diagnostics in quickfix
 - `<leader>e` — open diagnostic float
 - `<leader>q` — fill the location list
 - `<leader>d` — toggle diagnostic virtual lines

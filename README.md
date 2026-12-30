@@ -8,7 +8,7 @@ Build the nix flake OR clone envy into `.config/nvim` and supply these dependenc
 - [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
 - [nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects)
 - [friendly-snippets](https://github.com/rafamadriz/friendly-snippets)
-- [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
+- [FFF](https://github.com/dmtrKovalenko/fff)
 - [americano.nvim](https://github.com/cpwrs/americano.nvim)
 - [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)
 - Any nvim-treesitter grammars / queries needed

@@ -38,3 +38,7 @@ gitsigns.setup({
     keymap('ih', gitsigns.select_hunk, "Select git hunk", { 'o', 'x' })
   end
 })
+
+vim.keymap.set('n', '<leader>g', function()
+  gitsigns.setqflist('all')
+end, { desc = "List git hunks in quickfix" })

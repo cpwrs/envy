@@ -13,6 +13,10 @@ function line.setup(components)
       local events = { "WinEnter", "BufEnter", unpack(comp[2] or {}) }
       vim.api.nvim_create_autocmd(events, {
         callback = function(ev)
+          if vim.api.nvim_win_get_config(0).relative ~= "" then
+            return
+          end
+
           cache[i] = comp[1](ev)
           local cache_no_empties = vim.tbl_filter(function(c) return c ~= "" end, cache)
           vim.opt_local.statusline = table.concat(cache_no_empties, " ")

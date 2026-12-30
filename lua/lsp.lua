@@ -87,6 +87,9 @@ vim.diagnostic.config({
 -- Global mappings
 vim.keymap.set('n', '<leader>e', vim.diagnostic.open_float, { desc = "Open diagnostic float" })
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = "Add diagnostics to location list" })
+vim.keymap.set('n', '<leader>s', function()
+  vim.diagnostic.setqflist({ open = true })
+end, { desc = "List diagnostics in quickfix" })
 vim.keymap.set('n', '<leader>d', function()
   local new = not vim.diagnostic.config().virtual_lines
   vim.diagnostic.config({ virtual_lines = new })
