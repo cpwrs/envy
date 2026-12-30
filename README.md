@@ -1,7 +1,7 @@
 **envy** is a minimal neovim configuration that sets up reasonable defaults, plugins, keybinds, LSP completion, and a custom statusline.
 
 ---
-Build the nix flake OR clone envy into `.config/nvim` and supply these dependencies: 
+Build the nix flake OR clone envy into `.config/nvim` and supply these dependencies:
 - neovim 0.11+
 - [oil.nvim](https://github.com/stevearc/oil.nvim)
 - [blink.cmp](https://github.com/Saghen/blink.cmp)
@@ -12,3 +12,5 @@ Build the nix flake OR clone envy into `.config/nvim` and supply these dependenc
 - [americano.nvim](https://github.com/cpwrs/americano.nvim)
 - [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)
 - Any nvim-treesitter grammars / queries needed
+
+See [KEYMAPS.md](KEYMAPS.md) for non-default and plugin mappings.
