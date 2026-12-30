@@ -11,5 +11,4 @@ Build the nix flake OR clone envy into `.config/nvim` and supply these dependenc
 - [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
 - [americano.nvim](https://github.com/cpwrs/americano.nvim)
 - [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)
-- [opencode.nvim](https://github.com/nickjvandyke/opencode.nvim) (`main` for OpenCode v2)
 - Any nvim-treesitter grammars / queries needed

@@ -6,16 +6,11 @@
       flake = false;
       url = "github:cpwrs/americano.nvim";
     };
-    opencode-nvim = {
-      flake = false;
-      url = "github:nickjvandyke/opencode.nvim/main";
-    };
   };
   outputs = {
     self,
     nixpkgs,
     americano,
-    opencode-nvim,
     ...
   }: let
     forEachSystem = fn:
@@ -33,11 +28,6 @@
           nvim-treesitter.withAllGrammars
           nvim-treesitter-textobjects
           gitsigns-nvim
-          (pkgs.vimUtils.buildVimPlugin {
-            pname = "opencode.nvim";
-            version = opencode-nvim.shortRev;
-            src = opencode-nvim;
-          })
           (pkgs.vimUtils.buildVimPlugin {
             name = "americano";
             src = americano;

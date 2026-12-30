@@ -29,28 +29,10 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
-    "opencode-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797892863,
-        "narHash": "sha256-NNq/i7vXdo4i2+D9AUw8I2iGlGUM0twGnku51hLZAJI=",
-        "owner": "nickjvandyke",
-        "repo": "opencode.nvim",
-        "rev": "c944a699f88c02e6025b1caf275b111595ec19ff",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nickjvandyke",
-        "ref": "main",
-        "repo": "opencode.nvim",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "americano": "americano",
-        "nixpkgs": "nixpkgs",
-        "opencode-nvim": "opencode-nvim"
+        "nixpkgs": "nixpkgs"
       }
     }
   },
