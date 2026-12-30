@@ -3,27 +3,30 @@
 -- and second element is an optional list of strings (neovim autocmd events)
 local components = {}
 
+-- Read Gitsigns' branch for the window being drawn.
+components.git_branch = "%#StatusWarn#%{get(b:, 'gitsigns_head', '')}%*"
+
 -- Translations for the mode component.
 local translate_mode = {
-  ["n"] = "norm",
-  ["no"] = "norm",
-  ["v"] = "visl",
-  ["V"] = "visl",
-  [""] = "visl",
-  ["s"] = "slct",
-  ["S"] = "slct",
-  [""] = "slct",
-  ["i"] = "nsrt",
-  ["ic"] = "nsrt",
-  ["R"] = "rplc",
-  ["Rv"] = "rplc",
-  ["c"] = "cmnd",
-  ["r"] = "prmt",
-  ["rm"] = "more",
-  ["r?"] = "cfrm",
-  ["!"] = "shll",
-  ["t"] = "term",
-  ["nt"] = "term",
+  ["n"] = "Normal",
+  ["no"] = "Normal",
+  ["v"] = "Visual",
+  ["V"] = "Visual",
+  [""] = "Visual",
+  ["s"] = "Select",
+  ["S"] = "Select",
+  ["\19"] = "Select",
+  ["i"] = "Insert",
+  ["ic"] = "Insert",
+  ["R"] = "Replace",
+  ["Rv"] = "Virtual",
+  ["c"] = "Command",
+  ["r"] = "Prompt",
+  ["rm"] = "More",
+  ["r?"] = "Confirm",
+  ["!"] = "Shell",
+  ["t"] = "Terminal",
+  ["nt"] = "Terminal",
 }
 
 -- Show the editing mode.
@@ -55,7 +58,6 @@ local severities = {
 }
 
 -- Display diagnostic count by severity.
--- Helper function for the main lsp component.
 local function diagnostics()
   local diags = ""
   for sev, hl in pairs(severities) do
@@ -66,23 +68,17 @@ local function diagnostics()
   end
 
   if diags ~= "" then
-    diags = "%#StatusOther#[%*" .. string.sub(diags, 1, -4) .. "]%*"
+    diags = "%#StatusOther#(%*" .. string.sub(diags, 1, -4) .. ")%*"
   end
   return diags
 end
 
 components.lsp = {
   function()
-    local lsp = ""
-    local clients = vim.lsp.get_clients({bufnr = 0})
-
-    if next(clients) ~= nil then
-      for _, client in pairs(clients) do
-        lsp = lsp .. client.name
-      end
-    end
-
-    return lsp .. diagnostics()
+    local names = vim.tbl_map(function(client)
+      return client.name
+    end, vim.lsp.get_clients({ bufnr = 0 }))
+    return table.concat(names, ", ") .. diagnostics()
   end,
   { "LspAttach", "LspDetach", "DiagnosticChanged" }
 }
@@ -90,14 +86,13 @@ components.lsp = {
 -- Show file permissions.
 components.permissions = {
   function()
-    local fpath = vim.fn.expand("%")
-    local fperm = vim.fn.getfperm(fpath)
-
-    if fperm ~= "" then
-      return "%#StatusOther#(%*" .. fperm .. "%#StatusOther#)%*"
-    else
+    local path = vim.api.nvim_buf_get_name(0)
+    local permissions = vim.fn.getfperm(path)
+    if permissions == "" then
       return ""
     end
+
+    return "%#StatusOther#(%*" .. permissions .. "%#StatusOther#)%*"
   end
 }
 
